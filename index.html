@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZenPark – AI Parking</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>🅿️ ZenPark</h1><span>AI-based parking spot prediction, pre-booking and dynamic pricing</span></header>
+<main>
+  <section class="card" style="grid-column:1/-1">
+    <h2>Parking lots (live)</h2>
+    <div id="lots" class="lots"></div>
+  </section>
+
+  <section class="card">
+    <h2>📹 Live CCTV <small id="camInfo"></small></h2>
+    <canvas id="cctv" width="640" height="300"></canvas>
+    <p class="legend"><span class="dot g"></span>free <span class="dot r"></span>occupied <span class="dot y"></span>reserved</p>
+  </section>
+
+  <section class="card">
+    <h2>🔮 Predicted availability (next 12h)</h2>
+    <div id="forecast" class="bars"></div>
+    <p id="quietest" class="muted"></p>
+  </section>
+
+  <section class="card">
+    <h2>🗓️ Pre-book a spot</h2>
+    <label>Your name <input id="user" value="guest"></label>
+    <label>Start <input id="start" type="datetime-local"></label>
+    <label>Hours <select id="hours"></select></label>
+    <div id="quote" class="muted">Select a lot to see the dynamic price.</div>
+    <button id="bookBtn">Book now</button>
+    <p id="msg"></p>
+    <h3>My bookings</h3>
+    <div id="bookings" class="muted">No bookings yet.</div>
+  </section>
+
+  <section class="card">
+    <h2>🌐 Decentralized network</h2>
+    <p id="chainStatus" class="muted"></p>
+    <div id="owners"></div>
+    <h3>Latest ledger blocks</h3>
+    <div id="blocks" class="blocks"></div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
